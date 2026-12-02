@@ -18,10 +18,6 @@
   <img src="https://img.shields.io/badge/Bogot%C3%A1%2C%20Colombia-UTC--5-2ea043?style=flat-square&logo=googlemaps&logoColor=white" alt="Location" />
 </p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/%E2%9A%A1%20Open%20to-SWE%20%C2%B7%20SRE%20%C2%B7%20DevOps%20%C2%B7%20Platform%20internships%20%26%20junior%20roles-ffd33d?style=for-the-badge&labelColor=0d1117" alt="Open to work" />
-</p>
-
 ---
 
 ## `$ whoami`
@@ -33,7 +29,6 @@ focus:      [distributed systems, cloud-native infrastructure, reliability, deve
 community:  President — ACM Student Chapter, Javeriana  ·  ICPC regional competitor
 teaching:   4 TA roles · 140+ students mentored · Distributed Systems, Software Design, C++
 self_hosts: a GPU homelab running local LLMs, a private RAG, speech-to-text and Go services
-motto:      "If it isn't measured, containerized and documented, it isn't done."
 ```
 
 I like the layer where software meets the machine: schedulers that survive a dead worker, pipelines that
