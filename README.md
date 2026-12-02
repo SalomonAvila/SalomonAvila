@@ -1,275 +1,261 @@
+<!-- ═══════════════════════════════  HEADER  ═══════════════════════════════ -->
+
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/terminal-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/terminal-light.svg" />
-    <img src="./assets/terminal-dark.svg" alt="Animated terminal displaying Salomon Avila's active workloads across Rust, Go, Kubernetes, and homelab infrastructure" width="100%" />
-  </picture>
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,55:1f6feb,100:58a6ff&height=190&section=header&text=Salomon%20Avila&fontSize=56&fontColor=ffffff&fontAlignY=36&desc=Systems%20Engineer%20%C2%B7%20Distributed%20Systems%20%C2%B7%20Infrastructure&descSize=17&descAlignY=58&animation=fadeIn" alt="Salomon Avila" width="100%" />
 </p>
 
 <p align="center">
-  <a href="https://salomonavila-portafolio.vercel.app/"><kbd>Portfolio</kbd></a> ·
-  <a href="https://co.linkedin.com/in/salomon-avila-271b49220"><kbd>LinkedIn</kbd></a> ·
-  <a href="mailto:salomon.avila2506@gmail.com"><kbd>Email</kbd></a> ·
-  <a href="https://codeforces.com/profile/Avila_Sa"><kbd>Codeforces</kbd></a> ·
-  <code>Bogotá, Colombia (UTC-5)</code>
+  <a href="https://github.com/SalomonAvila">
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=18&duration=3200&pause=900&color=58A6FF&center=true&vCenter=true&width=640&lines=I+build+systems+that+keep+running+when+nodes+don't.;MapReduce+engine+in+Go+%C2%B7+gRPC+%C2%B7+Kubernetes;Rust+TUI+shipped+on+Fedora+COPR;Self-hosted+GPU+homelab%3A+local+LLMs%2C+RAG%2C+Whisper;Teaching+Distributed+Systems+to+the+next+cohort." alt="Typing intro" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://salomonavila-portafolio.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-salomonavila-1f6feb?style=flat-square&logo=vercel&logoColor=white" alt="Portfolio" /></a>
+  <a href="https://co.linkedin.com/in/salomon-avila-271b49220"><img src="https://img.shields.io/badge/LinkedIn-Salomon%20Avila-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+  <a href="mailto:salomon.avila2506@gmail.com"><img src="https://img.shields.io/badge/Email-Get%20in%20touch-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Email" /></a>
+  <a href="https://codeforces.com/profile/Avila_Sa"><img src="https://img.shields.io/badge/Codeforces-Avila__Sa-1F8ACB?style=flat-square&logo=codeforces&logoColor=white" alt="Codeforces" /></a>
+  <img src="https://img.shields.io/badge/Bogot%C3%A1%2C%20Colombia-UTC--5-2ea043?style=flat-square&logo=googlemaps&logoColor=white" alt="Location" />
 </p>
 
 ---
 
 ## `$ whoami`
 
-I like the layer where software meets the machine: schedulers that survive a dead worker, data engines that chew through millions of rows without loading them into memory, and small native tools that make a Linux host legible at a glance. Most of what I build ends up **distributed**, **self-hosted**, or **used to teach someone else**.
+```yaml
+name:       Salomon Alfredo Avila Larrotta
+role:       Systems Engineering student @ Pontificia Universidad Javeriana  (GPA 4.23 / 5.00, class of 2027)
+focus:      [distributed systems, cloud-native infrastructure, reliability, developer tooling]
+community:  President — ACM Student Chapter, Javeriana  ·  ICPC regional competitor
+teaching:   4 TA roles · 140+ students mentored · Distributed Systems, Software Design, C++
+self_hosts: a GPU homelab running local LLMs, a private RAG, speech-to-text and Go services
+```
 
-<!-- START:now -->
-Recently active in public repos: [`Pokmon-Torre-Ingeniera`](https://github.com/SalomonAvila/Pokmon-Torre-Ingeniera) (`C#`) — pushed `2026-11-25` · [`RAG`](https://github.com/SalomonAvila/RAG) (`Python`) — pushed `2026-11-25` · [`PySpark`](https://github.com/SalomonAvila/PySpark) (`Jupyter Notebook`) — pushed `2026-11-25`.
-<!-- END:now -->
+I like the layer where software meets the machine: schedulers that survive a dead worker, pipelines that
+chew through millions of rows without loading them into memory, and tools that make a Linux box legible at a
+glance. Most of what I build ends up either **distributed**, **self-hosted**, or **used to teach someone else**.
 
 ---
 
-## `$ ls -la ~/systems`
+## 🚀 Featured work
 
-### [`memtop`](https://github.com/SalomonAvila/memtop) — `Rust · ratatui · Fedora COPR`
-System information and live resource monitor in a single terminal screen. Tracks CPU, RAM, disks, GPU (NVIDIA/AMD/Intel), network, and an htop-style process view with search, sorting, and signals in English & Spanish.
-<!-- START:memtop -->
-- **Latest release:** [`v0.2.0`](https://github.com/SalomonAvila/memtop/releases/tag/v0.2.0) (2026-11-08) · 3 tagged releases · static musl `x86_64`/`aarch64` + Fedora COPR (`dnf install memtop`)
-<!-- END:memtop -->
+<table>
+<tr>
+<td width="50%" valign="top">
 
-### [`DistributedProcessing`](https://github.com/SalomonAvila/DistributedProcessing) — `Go · gRPC · Kubernetes`
-A MapReduce engine written from scratch in Go (no Hadoop, no Spark) over Colombia's public procurement data (**SECOP II**: ~9.14M procurement processes + ~6M electronic contracts).
-- **Master–Worker over gRPC** on a 4-node physical cluster (1 master + 3 workers) with heartbeat timeout detection and chunk reassignment.
-- **Byte-offset chunking** so multi-million-row CSVs are never loaded into memory at once.
-- Computes 3 risk indicators in parallel (Competition, Price Deviation, Supplier Concentration) + Stage 2 join, with distributed join and a PostgreSQL + `pgvector` hybrid RAG query layer in progress.
+### 🦀 [memtop](https://github.com/SalomonAvila/memtop)
+**System info + live resource monitor in one terminal screen.**
 
-### [`RAG`](https://github.com/SalomonAvila/RAG) — `Python · Qdrant · Ollama · FastAPI · GTK`
-Private, LAN-only retrieval over local codebases, notes, PDFs, DOCX, Markdown, and Typst.
-- Hybrid retrieval (`nomic-embed-text` dense vectors + **BM25**, fused with **RRF**) + multilingual cross-encoder reranking and zero-match hallucination guard.
-- Incremental indexing via CocoIndex fingerprints, SSE streaming web UI, and a native GTK desktop client.
+Rust + `ratatui`. CPU, RAM, disks, GPU (NVIDIA/AMD/Intel), network and an htop-style process view with
+search, sorting and signals. English & Spanish UI.
 
-### Homelab — `"la torre"` — `Fedora 43 · Docker Compose · Caddy · systemd · Go`
-Self-hosted GPU server (**12 cores · 31 GB RAM · GTX 1660 SUPER 6 GB**) running strictly on LAN with zero cloud dependencies: Caddy reverse proxy with per-service auth, Ollama, a GPU `faster-whisper` transcriber with automatic VRAM handoff to Ollama, the local RAG stack, a Django + PostgreSQL app with nightly cron backups, and two custom Go services (a ~10 MB RAM host monitor and a task tracker).
+- 📦 Static **musl** binaries for `x86_64` / `aarch64`, SHA-256 checksums
+- 🎩 Packaged on **Fedora COPR** (F43 → Rawhide): `dnf install memtop`
+- 🏷️ 3 tagged releases with CI-built artifacts
 
-### [`Pa'lante`](https://github.com/SalomonAvila/Pa-lante) & BuyIt <sub>(code on request)</sub>
-- **Pa'lante** (*Platanus Hack 26* · `TypeScript · Bun · Supabase · MCP`): extracts personal-finance context from bank emails and password-protected PDFs into a traceable API + consent-gated MCP server.
-- **BuyIt** (`Kotlin · Go · LLM`): native Android app backed by a concurrent Go scraper for real-time supermarket pricing/stock and an LLM layer that turns recipes into lowest-cost cross-store carts.
+![Rust](https://img.shields.io/badge/Rust-000?style=flat-square&logo=rust) ![ratatui](https://img.shields.io/badge/ratatui-TUI-444?style=flat-square) ![Fedora](https://img.shields.io/badge/COPR-Fedora-51A2DA?style=flat-square&logo=fedora&logoColor=white)
+
+</td>
+<td width="50%" valign="top">
+
+### 🗺️ [Distributed MapReduce over SECOP II](https://github.com/SalomonAvila/DistributedProcessing)
+**A MapReduce engine written from scratch in Go — no Hadoop, no Spark.**
+
+Master–Worker over **gRPC**, deployed on **Kubernetes**. Computes procurement-risk indicators across
+Colombia's public contracting data (**9M+ rows**), then joins them with a distributed reduce-side join.
+
+- 💓 Heartbeats, timeout detection and **chunk reassignment** (target ≤ 15 s recovery)
+- 📏 Byte-offset indexing — the dataset is never fully loaded in memory
+- 🔎 Results exposed via a **hybrid RAG** (SQL + pgvector) for natural-language queries
+
+![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white) ![gRPC](https://img.shields.io/badge/gRPC-244c5a?style=flat-square&logo=grpc) ![Kubernetes](https://img.shields.io/badge/K8s-326CE5?style=flat-square&logo=kubernetes&logoColor=white)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🧠 [Private, local RAG](https://github.com/SalomonAvila/RAG)
+**Ask questions over your own code, notes and PDFs — nothing leaves the LAN.**
+
+Hybrid retrieval (dense `nomic-embed-text` + **BM25**, fused with **RRF**), multilingual
+**cross-encoder reranking**, follow-up query rewriting and a zero-match guard against hallucinated answers.
+
+- ⚡ Incremental indexing with CocoIndex fingerprints (0.0 s re-index when nothing changed)
+- 📄 25+ code languages, PDF, DOCX, Markdown, Typst, notebooks
+- 🖥️ FastAPI + SSE streaming UI, plus a native GTK desktop app
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![Qdrant](https://img.shields.io/badge/Qdrant-DC244C?style=flat-square) ![Ollama](https://img.shields.io/badge/Ollama-000?style=flat-square&logo=ollama)
+
+</td>
+<td width="50%" valign="top">
+
+### 🏠 Homelab — "la torre"
+**A Fedora + GTX 1660 box that runs my own little platform.**
+
+Everything as code: Docker Compose stacks and systemd units for Ollama, Qdrant, the RAG above, a
+GPU **faster-whisper** transcriber, a Django + PostgreSQL app and two Go services
+(system monitor & task tracker).
+
+- 🔐 Caddy reverse proxy with per-service auth, LAN-only firewall, key-only SSH
+- 💾 Automated nightly database backups via cron
+- 📉 Go monitor at ~10 MB RAM reading `nvidia-smi`, sensors, Docker & Ollama
+
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white) ![Caddy](https://img.shields.io/badge/Caddy-1F88C0?style=flat-square&logo=caddy&logoColor=white) ![systemd](https://img.shields.io/badge/systemd-30D475?style=flat-square&logo=linux&logoColor=black)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🏁 [Pa'lante](https://github.com/SalomonAvila/Pa-lante) — *Platanus Hack 26*
+**Personal-finance data infrastructure, built in a hackathon weekend.**
+
+Extracts financial context trapped in bank emails and password-protected PDFs, normalizes it into one
+traceable model, and serves it through an API and an **MCP server** so AI agents can use it — only with
+the owner's explicit consent.
+
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) ![Bun](https://img.shields.io/badge/Bun-000?style=flat-square&logo=bun) ![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white) ![MCP](https://img.shields.io/badge/MCP-server-6E56CF?style=flat-square)
+
+</td>
+<td width="50%" valign="top">
+
+### 🛒 BuyIt <sub>· code on request</sub>
+**Tell it a recipe; it builds the cheapest cart across supermarkets.**
+
+Native Android app backed by a **concurrent Go scraper** for real-time prices and stock, plus an LLM
+layer that turns natural-language recipes into ingredients and solves for the lowest-cost cross-store cart.
+
+![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white) ![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white) ![LLM](https://img.shields.io/badge/LLM-integration-black?style=flat-square)
+
+</td>
+</tr>
+</table>
 
 <details>
-<summary><code>$ ls ~/archive</code> — more public projects (C++ distributed systems, VigilApp, 3D HPC simulators, ML)</summary>
+<summary><b>📂 More projects</b> — full-stack apps, distributed C++, HPC simulators, ML</summary>
 <br />
 
-| Project | Summary | Stack |
+| Project | What it is | Stack |
 |---|---|---|
-| [**VigilApp**](https://github.com/SalomonAvila/ProyectoWeb) | Containerized incident-management monorepo with automated DB bootstrap | Angular · Spring Boot · PostgreSQL · Docker Compose |
-| [**ZeroMQ Distributed System**](https://github.com/SalomonAvila/Proyecto_sistemas_distribuidos) | Multi-node async messaging architecture load-tested with Locust | C++ · ZeroMQ · PostgreSQL · Make |
-| [**Distributed Systems Labs**](https://github.com/SalomonAvila/Introduccion-Distribuidos) | Course labs for Adapter, Sidecar, Ambassador & Pub/Sub patterns | C++ · Docker · Kubernetes |
-| [**C++ VisualLab**](https://github.com/SalomonAvila/Visualizador) | Zero-build memory, pointer, struct, and call-stack visualizer for students | JavaScript |
-| [**Hadoop × Spark 3D**](https://github.com/SalomonAvila/HPC-HadoopSpark) · [**MapReduce 3D**](https://github.com/SalomonAvila/HPC-MapReduce) · [**MLlib Simulator**](https://github.com/SalomonAvila/MLlib-Simulador) | Interactive 3D explainers for HDFS replication, YARN, RDD lineage, MapReduce, and decision trees | Three.js · WebGL |
-| [**PySpark MLlib**](https://github.com/SalomonAvila/PySpark) · [**ML Labs**](https://github.com/SalomonAvila/MachineLearning) | Binary classification on imbalanced data, clustering, PCA, and One-Class SVM anomaly detection | PySpark · Python · scikit-learn |
-| [**Lagrange & Cubic Splines**](https://github.com/SalomonAvila/Lagrange-polynomials-and-tracers) | Numerical interpolation error analysis with a Typst technical report | C++17 · Python · Typst |
-| [**Shikaku Solver**](https://github.com/SalomonAvila/Shikaku-Solver) | Algorithm analysis grid-partition solver with Tkinter MVC interface | Python |
-| [**Pokémon Torre Ingeniería**](https://github.com/SalomonAvila/Pokmon-Torre-Ingeniera) | 2D turn-based RPG set in the university's engineering building | Unity 6 · C# |
+| [**VigilApp**](https://github.com/SalomonAvila/ProyectoWeb) | Containerized incident-management monorepo with automated DB bootstrap | Angular 21 SSR · Spring Boot · PostgreSQL · Docker Compose |
+| [**ZeroMQ distributed system**](https://github.com/SalomonAvila/Proyecto_sistemas_distribuidos) | Multi-node, multi-site async system load-tested with Locust | C++ · ZeroMQ · PostgreSQL · Make |
+| [**Hadoop × Spark 3D**](https://github.com/SalomonAvila/HPC-HadoopSpark) | Interactive simulator of HDFS replication, YARN, RDD lineage & fault tolerance | Three.js · WebGL |
+| [**MapReduce 3D**](https://github.com/SalomonAvila/HPC-MapReduce) · [**MLlib Simulator**](https://github.com/SalomonAvila/MLlib-Simulador) | Visual, step-by-step explainers for MapReduce and Spark decision trees | Three.js |
+| [**Spark MLlib on HDFS**](https://github.com/SalomonAvila/PySpark) | CRISP-DM binary classification pipelines on imbalanced data | PySpark · MLlib · Hadoop |
+| [**Machine Learning labs**](https://github.com/SalomonAvila/MachineLearning) | Naive Bayes, K-means, PCA, neural nets, One-Class SVM anomaly detection | Python · scikit-learn |
+| [**Lagrange & cubic splines**](https://github.com/SalomonAvila/Lagrange-polynomials-and-tracers) | Numerical interpolation study with error analysis and a Typst report | C++17 · Python · Typst |
+| [**Pokémon Torre Ingeniería**](https://github.com/SalomonAvila/Pokmon-Torre-Ingeniera) | 2D turn-based RPG set in the university's engineering tower | Unity 6 · C# |
+| [**Shikaku Solver**](https://github.com/SalomonAvila/Shikaku-Solver) | Algorithm-analysis project: grid-partition puzzle solver with a Tkinter MVC UI | Python |
 
 </details>
 
 ---
 
-## `$ cat architecture.mmd`
+## 🌱 Community & open source
 
-<details open>
-<summary><b>MapReduce Engine over SECOP II</b> — Go Master–Worker + gRPC on Kubernetes</summary>
+<table>
+<tr>
+<td valign="top" width="60%">
 
-```mermaid
-flowchart LR
-    CSV[("SECOP II CSVs\n9.14M processes\n6M contracts")] --> CH["Byte-Offset Chunker\n(zero full-file RAM load)"]
-    CH --> MASTER["Master (Go)\nTask Queue + Heartbeat Monitor\n& Timeout Reassignment"]
+**President — ACM Student Chapter, Javeriana** <sub>(Board Director → President, 2026)</sub>
 
-    subgraph K8S["Kubernetes Worker Pool (gRPC)"]
-        W1["Worker 1\nMap -> Shuffle -> Reduce"]
-        W2["Worker 2\nMap -> Shuffle -> Reduce"]
-        W3["Worker 3\nMap -> Shuffle -> Reduce"]
-        W1 <--> W2
-        W2 <--> W3
-        W1 <--> W3
-    end
+Led chapter operations and the design and delivery of CS & software-engineering courses, while staying a
+hands-on contributor to the chapter's own software:
 
-    MASTER -- "gRPC AssignTask / Heartbeat" --> W1
-    MASTER -- "gRPC AssignTask / Heartbeat" --> W2
-    MASTER -- "gRPC AssignTask / Heartbeat" --> W3
+- [**UniApp**](https://github.com/CapituloJaverianoACM/UniApp-ACM) — offline-first university planner: prerequisite graphs, GPA simulation, conflict-free schedule generation, Supabase sync
+- [**ACM Web Platform**](https://github.com/CapituloJaverianoACM/ACM-Web-Page-UI) — official chapter site (Next.js · Bun · Tailwind)
+- [**acm-api**](https://github.com/CapituloJaverianoACM/acm-api) & [**acm-cli**](https://github.com/CapituloJaverianoACM/acm-cli) — REST API and the CLI used to manage site content
 
-    W1 & W2 & W3 --> JOIN["Stage 2: Reduce-Side Join\n(Competition · Price · Concentration)"]
-    JOIN -. "in progress" .-> PG[("PostgreSQL\n+ pgvector")]
-    PG -. "in progress" .-> RAG["Hybrid RAG\n(SQL + Semantic Search)"]
-```
+**Coordinator — Virtualization & Cloud Computing Research Group** <sub>(2026)</sub>
+Designed and ran workshops on Linux fundamentals, Docker and Kubernetes.
 
-</details>
+</td>
+<td valign="top" width="40%">
 
-<details>
-<summary><b>Homelab ("la torre")</b> — LAN-only Fedora 43 GPU platform (sanitized topology)</summary>
+**🎓 Teaching**
 
-```mermaid
-flowchart TB
-    LAN["LAN Clients"] --> FW["LAN-Only Firewall\n(no WAN exposure · key-only SSH)"]
-    FW --> CADDY["Caddy Reverse Proxy\n(per-service auth)"]
-
-    subgraph HOST["Fedora 43 · 12 cores · 31 GB RAM · GTX 1660 SUPER 6 GB"]
-        subgraph DOCKER["Docker Compose Plane"]
-            RAGUI["Private RAG + Live Indexer"] --> QDRANT[("Qdrant Vector DB")]
-            DJANGO["Django App"] --> PG[("PostgreSQL")]
-            CRON["Nightly Cron Backup"] -. "pg_dump" .-> PG
-        end
-
-        subgraph SYSTEMD["Native systemd Services"]
-            OLLAMA["Ollama\n(local LLM inference)"]
-            WHISPER["faster-whisper\n(GPU STT)"]
-            MON["Go System Monitor\n(~10 MB RAM)"]
-            TASKS["Go Task Tracker"]
-        end
-    end
-
-    CADDY --> RAGUI & DJANGO & MON & TASKS & WHISPER
-    RAGUI --> OLLAMA
-    WHISPER -. "VRAM handoff\n(unloads idle models)" .-> OLLAMA
-    MON -. "nvidia-smi · sensors · docker" .-> HOST
-```
-
-</details>
-
----
-
-## `$ chaosctl status` — Interactive 5-Node Raft Cluster
-
-Can you take down quorum? This README runs a live **5-node Raft consensus simulator** backed by [`state/cluster.json`](./state/cluster.json) and a GitHub Actions workflow written in Go. Click any action below to open a pre-filled issue — the workflow validates the command, runs leader election & quorum math (`3/5` required), updates the topology SVG and README, replies on your issue, and closes it automatically.
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/cluster-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/cluster-light.svg" />
-    <img src="./assets/cluster-dark.svg" alt="Live 5-node Raft consensus cluster topology showing leader, followers, offline nodes, and quorum state" width="100%" />
-  </picture>
-</p>
-
-<!-- START:chaos -->
-| Node | Zone | State | Inject / Recover |
-|---|---|---|---|
-| `node-01` | `az-a` | ★ **Leader** | [⚡ Kill `node-01`](https://github.com/SalomonAvila/SalomonAvila/issues/new?title=chaos%3Akill%3Anode-01&body=Click+%2A%2ACreate%2A%2A+to+inject+a+fault+on+node-01.+GitHub+Actions+will+re-run+Raft+leader+election%2C+update+the+profile+README%2C+and+close+this+issue+automatically.) |
-| `node-02` | `az-b` | ● Follower | [⚡ Kill `node-02`](https://github.com/SalomonAvila/SalomonAvila/issues/new?title=chaos%3Akill%3Anode-02&body=Click+%2A%2ACreate%2A%2A+to+inject+a+fault+on+node-02.+GitHub+Actions+will+re-run+Raft+leader+election%2C+update+the+profile+README%2C+and+close+this+issue+automatically.) |
-| `node-03` | `az-c` | ● Follower | [⚡ Kill `node-03`](https://github.com/SalomonAvila/SalomonAvila/issues/new?title=chaos%3Akill%3Anode-03&body=Click+%2A%2ACreate%2A%2A+to+inject+a+fault+on+node-03.+GitHub+Actions+will+re-run+Raft+leader+election%2C+update+the+profile+README%2C+and+close+this+issue+automatically.) |
-| `node-04` | `az-a` | ● Follower | [⚡ Kill `node-04`](https://github.com/SalomonAvila/SalomonAvila/issues/new?title=chaos%3Akill%3Anode-04&body=Click+%2A%2ACreate%2A%2A+to+inject+a+fault+on+node-04.+GitHub+Actions+will+re-run+Raft+leader+election%2C+update+the+profile+README%2C+and+close+this+issue+automatically.) |
-| `node-05` | `az-b` | ● Follower | [⚡ Kill `node-05`](https://github.com/SalomonAvila/SalomonAvila/issues/new?title=chaos%3Akill%3Anode-05&body=Click+%2A%2ACreate%2A%2A+to+inject+a+fault+on+node-05.+GitHub+Actions+will+re-run+Raft+leader+election%2C+update+the+profile+README%2C+and+close+this+issue+automatically.) |
-
-**Cluster status:** `HEALTHY` (`5/5` online · quorum requires `3`) · **Term:** `#1` · **Last event:** `cluster bootstrapped` by `@SalomonAvila` · [🔄 Reset cluster](https://github.com/SalomonAvila/SalomonAvila/issues/new?title=chaos%3Areset&body=Click+%2A%2ACreate%2A%2A+to+reset+all+5+Raft+nodes+back+to+HEALTHY.)
-<!-- END:chaos -->
-
----
-
-## `$ memtop --telemetry`
-
-All visual telemetry below is rendered directly by [`cmd/profilegen`](./cmd/profilegen/main.go) (pure Go stdlib, zero external card APIs) on a scheduled GitHub Actions workflow.
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/stats-light.svg" />
-    <img src="./assets/stats-dark.svg" alt="Self-generated GitHub telemetry card showing yearly contributions, commits, pull requests, public repositories, streak, and language mix" width="100%" />
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SalomonAvila/SalomonAvila/output/contrib-3d-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/SalomonAvila/SalomonAvila/output/contrib-3d-light.svg" />
-    <img src="https://raw.githubusercontent.com/SalomonAvila/SalomonAvila/output/contrib-3d-dark.svg" alt="3D isometric contribution skyline generated in Go and stored on the output branch" width="100%" />
-  </picture>
-</p>
-
-### Recent Public Activity
-
-<!-- START:activity -->
-| Date | Type | Repository | Event |
-|---|---|---|---|
-| `2026-11-25` | `PUSH` | [`SalomonAvila/RAG`](https://github.com/SalomonAvila/RAG) | [pushed commits](https://github.com/SalomonAvila/RAG/commits) |
-| `2026-11-25` | `PUSH` | [`SalomonAvila/PySpark`](https://github.com/SalomonAvila/PySpark) | [pushed commits](https://github.com/SalomonAvila/PySpark/commits) |
-| `2026-11-24` | `PUSH` | [`SalomonAvila/PokeRust`](https://github.com/SalomonAvila/PokeRust) | [pushed commits](https://github.com/SalomonAvila/PokeRust/commits) |
-| `2026-11-23` | `PUSH` | [`SalomonAvila/Portafolio`](https://github.com/SalomonAvila/Portafolio) | [pushed commits](https://github.com/SalomonAvila/Portafolio/commits) |
-| `2026-11-09` | `PR` | [`SalomonAvila/memtop`](https://github.com/SalomonAvila/memtop) | [merged: docs: add a screenshot to the README](https://github.com/SalomonAvila/memtop/pull/28) |
-| `2026-11-09` | `PR` | [`SalomonAvila/memtop`](https://github.com/SalomonAvila/memtop) | [merged: fix(system): show ptyxis instead of its ptyxis-agent helper as …](https://github.com/SalomonAvila/memtop/pull/27) |
-| `2026-11-08` | `RELEASE` | [`SalomonAvila/memtop`](https://github.com/SalomonAvila/memtop) | [published v0.2.0](https://github.com/SalomonAvila/memtop/releases/tag/v0.2.0) |
-
-<sub>Last synced `2026-12-02 18:40 UTC` by `cmd/profilegen` (public repositories only).</sub>
-<!-- END:activity -->
-
----
-
-## `$ groups && crontab -l` — Community, Teaching & Stack
-
-- **President — ACM Student Chapter, Pontificia Universidad Javeriana** *(Board Director → President, 2026)* · ICPC regional competitor. Core contributor to [**UniApp**](https://github.com/CapituloJaverianoACM/UniApp-ACM), [**ACM Web Platform**](https://github.com/CapituloJaverianoACM/ACM-Web-Page-UI), [**acm-api**](https://github.com/CapituloJaverianoACM/acm-api), and [**acm-cli**](https://github.com/CapituloJaverianoACM/acm-cli).
-- **Coordinator — Virtualization & Cloud Computing Research Group** *(2026)* · Hands-on workshops on Linux, Docker, and Kubernetes.
-- **Teaching Assistant (4 roles · 140+ students mentored)** · Distributed Systems *(2026)* · Software Analysis & Design *(2025–2026)* · Advanced Programming *(2024–2025)* · Intro to Programming *(2024)*.
-
-| Layer | Technologies |
+| Course | Period |
 |---|---|
-| **Languages** | `Go` · `Rust` · `C / C++` · `Python` · `Java` · `Kotlin` · `TypeScript` · `Bash` |
-| **Infra & Distributed** | `Linux` · `Docker` · `Kubernetes` · `gRPC` · `ZeroMQ` · `Caddy` · `systemd` · `Prometheus` · `GitHub Actions` · `AWS` · `Azure` |
-| **Data & Backend** | `PostgreSQL` · `Qdrant` · `Ollama` · `Apache Spark` · `Hadoop` · `FastAPI` · `Spring Boot` · `Django` · `Bun` · `Supabase` |
-| **Tooling & Frontend** | `ratatui` · `Locust` · `Typst` · `Next.js` · `Angular` · `Three.js` |
+| Distributed Systems | 2026 |
+| Software Analysis & Design | 2025 – 2026 |
+| Advanced Programming | 2024 – 2025 |
+| Intro to Programming | 2024 |
+
+I also build teaching tools:
+[C++ VisualLab](https://github.com/SalomonAvila/Visualizador) — a zero-build visualizer for memory, arrays,
+structs and call stacks — and the
+[Distributed Systems lab repo](https://github.com/SalomonAvila/Introduccion-Distribuidos)
+(Adapter, Sidecar, Ambassador & Pub/Sub on Docker/K8s).
+
+</td>
+</tr>
+</table>
 
 ---
 
-## `$ man salomon` & `/etc/motd`
+## 🧰 Toolbox
 
-<details>
-<summary><code>$ man salomon</code> — Unix manual page (education, teaching, certifications)</summary>
+<p align="center"><b>Languages</b><br/><br/>
+  <img src="https://skillicons.dev/icons?i=go,rust,cpp,c,java,kotlin,py,ts,bash&perline=9" alt="Languages" />
+</p>
 
-```text
-SALOMON(1)                  Systems Engineer Manual                 SALOMON(1)
+<p align="center"><b>Infrastructure & Cloud</b><br/><br/>
+  <img src="https://skillicons.dev/icons?i=linux,docker,kubernetes,aws,azure,prometheus,githubactions,vercel&perline=8" alt="Infrastructure" />
+</p>
 
-NAME
-       salomon - Salomon Alfredo Avila Larrotta (Bogotá, Colombia)
+<p align="center"><b>Backend, Data & Frontend</b><br/><br/>
+  <img src="https://skillicons.dev/icons?i=spring,fastapi,django,elysia,bun,postgres,supabase,angular,nextjs,tailwind,threejs&perline=11" alt="Frameworks" />
+</p>
 
-SYNOPSIS
-       salomon [--distributed] [--self-hosted] [--teach] [--rust | --go]
+<p align="center">
+  <img src="https://img.shields.io/badge/gRPC-244c5a?style=flat-square&logo=grpc&logoColor=white" alt="gRPC" />
+  <img src="https://img.shields.io/badge/ZeroMQ-DF0000?style=flat-square&logo=zeromq&logoColor=white" alt="ZeroMQ" />
+  <img src="https://img.shields.io/badge/MQTT-660066?style=flat-square&logo=mqtt&logoColor=white" alt="MQTT" />
+  <img src="https://img.shields.io/badge/Apache%20Spark-E25A1C?style=flat-square&logo=apachespark&logoColor=white" alt="Spark" />
+  <img src="https://img.shields.io/badge/Hadoop-66CCFF?style=flat-square&logo=apachehadoop&logoColor=black" alt="Hadoop" />
+  <img src="https://img.shields.io/badge/Qdrant-DC244C?style=flat-square" alt="Qdrant" />
+  <img src="https://img.shields.io/badge/Ollama-000000?style=flat-square&logo=ollama&logoColor=white" alt="Ollama" />
+  <img src="https://img.shields.io/badge/Caddy-1F88C0?style=flat-square&logo=caddy&logoColor=white" alt="Caddy" />
+  <img src="https://img.shields.io/badge/Locust-2E7D32?style=flat-square" alt="Locust" />
+  <img src="https://img.shields.io/badge/Typst-239DAD?style=flat-square&logo=typst&logoColor=white" alt="Typst" />
+</p>
 
-DESCRIPTION
-       Systems Engineering student at Pontificia Universidad Javeriana
-       (2023-07 .. 2027-09, GPA 4.23 / 5.00). Focused on distributed systems,
-       reliability, cloud-native infrastructure, and developer tooling.
+---
 
-TEACHING (4 TA ROLES · 140+ STUDENTS)
-       2026         Monitor - Distributed Systems (Docker/K8s lab guides)
-       2025 - 2026  Monitor - Software Analysis & Design (JavaFX, SOLID, GRASP)
-       2024 - 2025  Monitor - Advanced Programming (C++ memory, Java OOP)
-       2024         Monitor - Intro to Programming (C++ fundamentals)
+## 📊 Activity
 
-COMMUNITY
-       2026         President, ACM Student Chapter (Javeriana) · ICPC regional
-       2026         Coordinator, Virtualization & Cloud Research Group
+<p align="center">
+  <img src="https://streak-stats.demolab.com/?user=SalomonAvila&theme=transparent&hide_border=true&ring=1f6feb&fire=58a6ff&currStreakLabel=58a6ff&sideLabels=8b949e&currStreakNum=8b949e&sideNums=8b949e&dates=8b949e" alt="GitHub streak" height="165" />
+</p>
 
-CERTIFICATIONS
-       2026         AWS Academy Graduate - Cloud Foundations
-       2026         Claude Academy - Claude 101 & Claude Code 101
-       2025         Microsoft - Intro to Azure Cloud Services
-       2025         Coursera - Introduction to Next.js
-       2025         IBM - Developing Interpersonal Skills
+---
 
-SEE ALSO
-       memtop(1), DistributedProcessing(7), RAG(7)
-       https://salomonavila-portafolio.vercel.app/
-```
+## 📜 Certifications
 
-</details>
+<table>
+<tr>
+<td>☁️ <b>AWS Academy Graduate</b> — Cloud Foundations <sub>2026</sub></td>
+<td>🤖 <b>Claude Academy</b> — Claude 101 · Claude Code 101 <sub>2026</sub></td>
+</tr>
+<tr>
+<td>🔷 <b>Microsoft</b> — Intro to Azure Cloud Services <sub>2025</sub></td>
+<td>▲ <b>Coursera</b> — Introduction to Next.js <sub>2025</sub></td>
+</tr>
+<tr>
+<td colspan="2">🤝 <b>IBM</b> — Developing Interpersonal Skills <sub>2025</sub></td>
+</tr>
+</table>
 
-<details>
-<summary><code>$ cat /etc/motd</code> — homelab login banner (sanitized)</summary>
+---
 
-```text
- ______________________________________________________________________
-|  torre :: fedora 43 · 12 cores · 31 GB RAM · GTX 1660 SUPER (6 GB)   |
-|----------------------------------------------------------------------|
-|  network   : LAN-only firewall · key-only SSH · zero WAN ports       |
-|  ingress   : caddy reverse proxy (per-service auth)                  |
-|  ai plane  : ollama + faster-whisper (shared VRAM handoff) + qdrant  |
-|  services  : local RAG · django+pg (nightly cron backup) · 2x Go svc |
-|  principle : if an external API goes down, nothing here notices.     |
-|______________________________________________________________________|
-```
+<p align="center">
+  <b>Building something distributed, self-hosted or just hard? I'd love to hear about it.</b><br/>
+  <a href="mailto:salomon.avila2506@gmail.com">salomon.avila2506@gmail.com</a> ·
+  <a href="https://co.linkedin.com/in/salomon-avila-271b49220">LinkedIn</a> ·
+  <a href="https://salomonavila-portafolio.vercel.app/">Portfolio</a>
+</p>
 
-</details>
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:58a6ff,45:1f6feb,100:0d1117&height=110&section=footer" alt="" width="100%" />
+</p>
