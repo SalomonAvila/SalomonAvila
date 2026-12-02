@@ -1,0 +1,65 @@
+name: Update Profile
+
+on:
+  schedule:
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: profile-readme-write
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Run profile generator
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          go test ./...
+          go run ./cmd/profilegen sync \
+            -user SalomonAvila \
+            -readme README.md \
+            -assets assets \
+            -contrib-dir dist-output \
+            -cluster-state state/cluster.json
+
+      - name: Commit updated README and assets to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets/terminal-dark.svg assets/terminal-light.svg assets/stats-dark.svg assets/stats-light.svg assets/cluster-dark.svg assets/cluster-light.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(profile): sync telemetry and SVGs"
+            git push origin HEAD:main
+          else
+            echo "No changes on main."
+          fi
+
+      - name: Publish 3D contribution SVGs to output branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd dist-output
+          git init -b output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add contrib-3d-dark.svg contrib-3d-light.svg
+          git commit -m "chore(output): update 3D contribution skyline"
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push --force origin output
